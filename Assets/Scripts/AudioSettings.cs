@@ -4,56 +4,86 @@ using UnityEngine.UI;
 
 public class AudioSettings : MonoBehaviour
 {
-    public AudioMixer mixer;
+    private const float MinVolumeInput = 0.0001f;
+    private const float DefaultSliderValue = 0.5f;
 
-    public Slider mainSlider;
-    public Slider effectsSlider;
-    public Slider backgroundSlider;
+    [SerializeField] private AudioMixer audioMixer;
 
-    private bool muted = false;
+    [SerializeField] private Slider masterSlider;
+    [SerializeField] private Slider effectsSlider;
+    [SerializeField] private Slider musicSlider;
+
+    private bool isMuted;
+
+    private void OnEnable()
+    {
+        masterSlider.onValueChanged.AddListener(SetMasterVolume);
+        effectsSlider.onValueChanged.AddListener(SetEffectsVolume);
+        musicSlider.onValueChanged.AddListener(SetMusicVolume);
+    }
 
     private void Start()
     {
-        mainSlider.onValueChanged.AddListener(SetMasterVolume);
-        effectsSlider.onValueChanged.AddListener(SetEffectsVolume);
-        backgroundSlider.onValueChanged.AddListener(SetMusicVolume);
+        InitializeSliders();
+        ApplyAllVolumes();
+    }
 
-        mainSlider.value = 0.5f;
-        effectsSlider.value = 0.5f;
-        backgroundSlider.value = 0.5f;
+    private void OnDisable()
+    {
+        masterSlider.onValueChanged.RemoveListener(SetMasterVolume);
+        effectsSlider.onValueChanged.RemoveListener(SetEffectsVolume);
+        musicSlider.onValueChanged.RemoveListener(SetMusicVolume);
+    }
 
-        SetMasterVolume(mainSlider.value);
+    private void InitializeSliders()
+    {
+        masterSlider.value = DefaultSliderValue;
+        effectsSlider.value = DefaultSliderValue;
+        musicSlider.value = DefaultSliderValue;
+    }
+
+    private void ApplyAllVolumes()
+    {
+        SetMasterVolume(masterSlider.value);
         SetEffectsVolume(effectsSlider.value);
-        SetMusicVolume(backgroundSlider.value);
+        SetMusicVolume(musicSlider.value);
     }
 
     public void SetMasterVolume(float value)
     {
-        float volume = Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;
-
-        mixer.SetFloat("MasterVolume", volume);
+        SetMixerVolume("MasterVolume", value);
     }
 
     public void SetEffectsVolume(float value)
     {
-        float volume = Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;
-
-        mixer.SetFloat("ExplosionVolume", volume);
-        mixer.SetFloat("DoorVolume", volume);
-        mixer.SetFloat("WaterVolume", volume);
+        SetMixerVolume("ExplosionVolume", value);
+        SetMixerVolume("DoorVolume", value);
+        SetMixerVolume("WaterVolume", value);
     }
 
     public void SetMusicVolume(float value)
     {
-        float volume = Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f;
+        SetMixerVolume("MusicVolume", value);
+    }
 
-        mixer.SetFloat("MusicVolume", volume);
+    private void SetMixerVolume(string parameterName, float value)
+    {
+        float decibels = ConvertToDecibels(value);
+
+        audioMixer.SetFloat(parameterName, decibels);
+    }
+
+    private float ConvertToDecibels(float value)
+    {
+        float clampedValue = Mathf.Max(value, MinVolumeInput);
+
+        return Mathf.Log10(clampedValue) * 20f;
     }
 
     public void ToggleMute()
     {
-        muted = !muted;
+        isMuted = !isMuted;
 
-        AudioListener.volume = muted ? 0f : 1f;
+        AudioListener.volume = isMuted ? 0f : 1f;
     }
 }
