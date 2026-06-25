@@ -3522,10 +3522,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be91de23ae5acad429f06e914d56ac1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioMixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
-  masterSlider: {fileID: 1060736183}
-  effectsSlider: {fileID: 2036605958}
-  musicSlider: {fileID: 388022888}
+  _mixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
+  _mainSlider: {fileID: 1060736183}
+  _effectsSlider: {fileID: 2036605958}
+  _backgroundSlider: {fileID: 388022888}
 --- !u!1 &2019579142
 GameObject:
   m_ObjectHideFlags: 0
