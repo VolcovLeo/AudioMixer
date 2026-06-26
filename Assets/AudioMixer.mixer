@@ -98,6 +98,8 @@ AudioMixerController:
   m_ExposedParameters:
   - guid: c25c0351fc9097249867b33591b70f6b
     name: DoorVolume
+  - guid: d40bac761e9153640b4c1fc11cbb8309
+    name: EffectsVolume
   - guid: f047959c9c81945479a273fcc40da82a
     name: ExplosionVolume
   - guid: 4f7d6edf5d38c0c4d9770868305206f0
@@ -113,6 +115,7 @@ AudioMixerController:
     - 4a5e6b61f273f1a43851a9d9d03e0b98
     - 871af0859708a694bb8cc90556e29150
     - 816cea32fc871b6498b71de5691d358b
+    - 4253b7506a67f944cb2690030a5ae877
     name: View
   m_CurrentViewIndex: 0
   m_TargetSnapshot: {fileID: 24500006}
@@ -127,9 +130,7 @@ AudioMixerGroupController:
   m_GroupID: ea1c0160cc3c1e645bbacf00b283c594
   m_Children:
   - {fileID: 4423205099087819342}
-  - {fileID: -1084467641716597991}
-  - {fileID: -1394280894443480341}
-  - {fileID: 1732617352100904979}
+  - {fileID: 4007626988612261809}
   m_Volume: 4f7d6edf5d38c0c4d9770868305206f0
   m_Pitch: 7a85dcece68b2ac40a77bd8f32fc5c1e
   m_Send: 00000000000000000000000000000000
@@ -166,6 +167,20 @@ AudioMixerSnapshotController:
     befbb63a8c810af458b9e440d3461c3d: -0.012938751
     4f7d6edf5d38c0c4d9770868305206f0: 0
   m_TransitionOverrides: {}
+--- !u!244 &1576281873975719768
+AudioMixerEffectController:
+  m_ObjectHideFlags: 3
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  m_EffectID: da999af20fa45854b91f6d55930df46e
+  m_EffectName: Attenuation
+  m_MixLevel: 712ca55a5d54ee24ea5efb01425ce9b7
+  m_Parameters: []
+  m_SendTarget: {fileID: 0}
+  m_EnableWetMix: 0
+  m_Bypass: 0
 --- !u!243 &1732617352100904979
 AudioMixerGroupController:
   m_ObjectHideFlags: 0
@@ -181,6 +196,28 @@ AudioMixerGroupController:
   m_Send: 00000000000000000000000000000000
   m_Effects:
   - {fileID: -782043865461804392}
+  m_UserColorIndex: 0
+  m_Mute: 0
+  m_Solo: 0
+  m_BypassEffects: 0
+--- !u!243 &4007626988612261809
+AudioMixerGroupController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Effects
+  m_AudioMixer: {fileID: 24100000}
+  m_GroupID: 4253b7506a67f944cb2690030a5ae877
+  m_Children:
+  - {fileID: -1084467641716597991}
+  - {fileID: -1394280894443480341}
+  - {fileID: 1732617352100904979}
+  m_Volume: d40bac761e9153640b4c1fc11cbb8309
+  m_Pitch: d51db94cab1277c499a027fae3a06a4c
+  m_Send: 00000000000000000000000000000000
+  m_Effects:
+  - {fileID: 1576281873975719768}
   m_UserColorIndex: 0
   m_Mute: 0
   m_Solo: 0

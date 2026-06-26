@@ -596,6 +596,7 @@ GameObject:
   m_Component:
   - component: {fileID: 388022887}
   - component: {fileID: 388022888}
+  - component: {fileID: 388022889}
   m_Layer: 5
   m_Name: SliderBackground
   m_TagString: Untagged
@@ -677,6 +678,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &388022889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 388022886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be91de23ae5acad429f06e914d56ac1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioMixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
+  _slider: {fileID: 388022888}
+  _parameterName: MusicVolume
 --- !u!1 &493141361
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,6 +1338,7 @@ GameObject:
   - component: {fileID: 738376526}
   - component: {fileID: 738376525}
   - component: {fileID: 738376524}
+  - component: {fileID: 738376529}
   m_Layer: 5
   m_Name: MuteButton
   m_TagString: Untagged
@@ -1428,8 +1445,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1774446579}
-        m_TargetAssemblyTypeName: AudioSettings, Assembly-CSharp
+      - m_Target: {fileID: 738376529}
+        m_TargetAssemblyTypeName: MuteSettings, Assembly-CSharp
         m_MethodName: ToggleMute
         m_Mode: 1
         m_Arguments:
@@ -1478,6 +1495,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 738376522}
   m_CullTransparentMesh: 1
+--- !u!114 &738376529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738376522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8bed09318589b246a0f6f28b837aea4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &840499994
 GameObject:
   m_ObjectHideFlags: 0
@@ -2410,6 +2439,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1060736182}
   - component: {fileID: 1060736183}
+  - component: {fileID: 1060736184}
   m_Layer: 5
   m_Name: SliderMain
   m_TagString: Untagged
@@ -2491,6 +2521,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &1060736184
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1060736181}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be91de23ae5acad429f06e914d56ac1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioMixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
+  _slider: {fileID: 1060736183}
+  _parameterName: MasterVolume
 --- !u!1 &1104694066
 GameObject:
   m_ObjectHideFlags: 0
@@ -3522,10 +3567,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be91de23ae5acad429f06e914d56ac1c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
-  _mainSlider: {fileID: 1060736183}
-  _effectsSlider: {fileID: 2036605958}
-  _backgroundSlider: {fileID: 388022888}
+  _audioMixer: {fileID: 0}
+  _slider: {fileID: 0}
+  _parameterName: 
 --- !u!1 &2019579142
 GameObject:
   m_ObjectHideFlags: 0
@@ -3670,6 +3714,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2036605957}
   - component: {fileID: 2036605958}
+  - component: {fileID: 2036605959}
   m_Layer: 5
   m_Name: SliderEffects
   m_TagString: Untagged
@@ -3751,6 +3796,21 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2036605959
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2036605956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be91de23ae5acad429f06e914d56ac1c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _audioMixer: {fileID: 24100000, guid: f59c78245bf5954449fc7320df58748b, type: 2}
+  _slider: {fileID: 2036605958}
+  _parameterName: EffectsVolume
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
